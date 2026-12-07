@@ -49,4 +49,24 @@ class CalculadoraMultaTest {
         // Assert
         assertEquals(2_000, multa);
     }
+
+    // ---- Ciclo 3: tope de $50.000 ----
+
+    @Test
+    void calcular_veinticincoDiasDeRetraso_cobraJustoElTope() {
+        // Act
+        int multa = calculadora.calcular(LIMITE, LIMITE.plusDays(25), false);
+
+        // Assert
+        assertEquals(50_000, multa);
+    }
+
+    @Test
+    void calcular_cuarentaDiasDeRetraso_noSuperaElTope() {
+        // Act
+        int multa = calculadora.calcular(LIMITE, LIMITE.plusDays(40), false);
+
+        // Assert
+        assertEquals(50_000, multa);
+    }
 }
