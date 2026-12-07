@@ -11,7 +11,7 @@ public class CalculadoraMulta {
 
     static final int MULTA_POR_DIA = 2_000;
     static final int MULTA_MAXIMA = 50_000;
-
+    static final int DIVISOR_MONITOR = 2;
 
     public int calcular(LocalDate fechaLimite, LocalDate fechaDevolucion, boolean esMonitor) {
         long diasDeRetraso = ChronoUnit.DAYS.between(fechaLimite, fechaDevolucion);
@@ -19,6 +19,6 @@ public class CalculadoraMulta {
             return 0;
         }
         int multa = (int) Math.min(diasDeRetraso * MULTA_POR_DIA, MULTA_MAXIMA);
-        return esMonitor ? multa / 2 : multa;
+        return esMonitor ? multa / DIVISOR_MONITOR : multa;
     }
 }
