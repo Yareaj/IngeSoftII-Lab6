@@ -1,0 +1,41 @@
+package co.edu.unal.seii.prestamos.domain;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+/** Parte 2: pruebas escritas antes del código (TDD), una regla por ciclo. */
+class CalculadoraMultaTest {
+
+    private static final LocalDate LIMITE = LocalDate.of(2026, 11, 25);
+
+    private CalculadoraMulta calculadora;
+
+    @BeforeEach
+    void prepararCalculadora() {
+        calculadora = new CalculadoraMulta();
+    }
+
+    // ---- Ciclo 1: devuelto el día límite o antes -> $0 ----
+
+    @Test
+    void calcular_devueltoAntesDelLimite_noHayMulta() {
+        // Act
+        int multa = calculadora.calcular(LIMITE, LIMITE.minusDays(1), false);
+
+        // Assert
+        assertEquals(0, multa);
+    }
+
+    @Test
+    void calcular_devueltoExactamenteElDiaLimite_noHayMulta() {
+        // Act
+        int multa = calculadora.calcular(LIMITE, LIMITE, false);
+
+        // Assert
+        assertEquals(0, multa);
+    }
+}
