@@ -3,7 +3,10 @@ package co.edu.unal.seii.prestamos.domain;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-// Calcula la multa (en pesos) por devolver un equipo después de la fecha límite
+/**
+ * Calcula la multa (en pesos) por devolver un equipo después de la fecha límite.
+ * Construida con TDD, una regla por ciclo.
+ */
 public class CalculadoraMulta {
 
     static final int MULTA_POR_DIA = 2_000;
@@ -14,6 +17,6 @@ public class CalculadoraMulta {
         if (diasDeRetraso <= 0) {
             return 0;
         }
-        return (int) (diasDeRetraso * MULTA_POR_DIA);
+        return (int) Math.min(diasDeRetraso * MULTA_POR_DIA, 50_000);
     }
 }
