@@ -38,4 +38,15 @@ class CalculadoraMultaTest {
         // Assert
         assertEquals(0, multa);
     }
+
+    // ---- Ciclo 2: cada día de retraso cuesta $2.000 ----
+
+    @Test
+    void calcular_unDiaDeRetraso_cobraDosMil() {
+        // Act
+        int multa = calculadora.calcular(LIMITE, LIMITE.plusDays(1), false);
+
+        // Assert
+        assertEquals(2_000, multa);
+    }
 }
