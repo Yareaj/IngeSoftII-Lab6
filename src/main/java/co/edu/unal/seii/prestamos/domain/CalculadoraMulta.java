@@ -18,6 +18,7 @@ public class CalculadoraMulta {
         if (diasDeRetraso <= 0) {
             return 0;
         }
-        return (int) Math.min(diasDeRetraso * MULTA_POR_DIA, MULTA_MAXIMA);
+        int multa = (int) Math.min(diasDeRetraso * MULTA_POR_DIA, MULTA_MAXIMA);
+        return esMonitor ? multa / 2 : multa;
     }
 }
