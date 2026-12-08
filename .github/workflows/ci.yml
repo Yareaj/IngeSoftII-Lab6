@@ -14,4 +14,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: mvn -B verify                 # el mismo comando de siempre
+      - run: mvn -B verify                 # pruebas + cobertura + umbral del 80 %
+      - uses: actions/upload-artifact@v7
+        if: always()                       # se ejecuta aunque un paso anterior falle
+        with:
+          name: reportes
+          path: |
+            target/site/jacoco/
+            target/surefire-reports/
