@@ -8,17 +8,36 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: ['17', '21']                 # dos versiones en paralelo
     steps:
       - uses: actions/checkout@v7          # descarga el repo
       - uses: actions/setup-java@v6        # instala el jdk
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: ${{ matrix.java }}
+      - run: java -version                 # deja la versión visible en el log
       - run: mvn -B verify                 # pruebas + cobertura + umbral del 80 %
       - uses: actions/upload-artifact@v7
         if: always()                       # se ejecuta aunque un paso anterior falle
         with:
-          name: reportes
+          name: reportes-java-${{ matrix.java }}   # un nombre por variante de la matriz
           path: |
             target/site/jacoco/
             target/surefire-reports/
+
+  build:
+    needs: test                            # espera a que todas las variantes de test pasen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: mvn -B -DskipTests package    # construye el .jar (las pruebas ya corrieron en test)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: aplicacion
+          path: target/*.jar
