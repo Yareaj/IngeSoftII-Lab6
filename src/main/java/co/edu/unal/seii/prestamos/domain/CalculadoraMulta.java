@@ -10,7 +10,7 @@ import java.time.temporal.ChronoUnit;
 public class CalculadoraMulta {
 
     static final int MULTA_POR_DIA = 2_000;
-    static final int MULTA_MAXIMA = 60_000;
+    static final int MULTA_MAXIMA = 50_000;
     static final int DIVISOR_MONITOR = 2;
 
     public int calcular(LocalDate fechaLimite, LocalDate fechaDevolucion, boolean esMonitor) {
