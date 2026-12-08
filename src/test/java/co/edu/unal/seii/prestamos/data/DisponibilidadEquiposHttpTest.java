@@ -97,4 +97,45 @@ class DisponibilidadEquiposHttpTest {
         // Assert
         assertEquals("HTTP 500", error.getMessage());
     }
+
+    // ---- Pruebas agregadas en la Parte 5 para cubrir ramas sin ejecutar ----
+
+    @Test
+    void estaDisponible_jsonMalformado_lanzaServicioNoDisponible() {
+        // Arrange
+        responder(200, "{esto no es json");
+
+        // Act
+        ServicioNoDisponible error = assertThrows(ServicioNoDisponible.class,
+                () -> adaptador.estaDisponible(12));
+
+        // Assert
+        assertTrue(error.getMessage().startsWith("JSON inválido"));
+    }
+
+    @Test
+    void estaDisponible_cuerpoVacio_lanzaServicioNoDisponible() {
+        // Arrange
+        responder(200, "");
+
+        // Act
+        ServicioNoDisponible error = assertThrows(ServicioNoDisponible.class,
+                () -> adaptador.estaDisponible(12));
+
+        // Assert
+        assertEquals("Respuesta vacía", error.getMessage());
+    }
+
+    @Test
+    void estaDisponible_servidorApagado_lanzaServicioNoDisponible() throws IOException {
+        // Arrange: un segundo servidor que se apaga, así nadie escucha en su puerto
+        MockWebServer servidorApagado = new MockWebServer();
+        servidorApagado.start();
+        String urlSinServidor = servidorApagado.url("/").toString();
+        servidorApagado.shutdown();
+        DisponibilidadEquiposHttp adaptadorSinServidor = new DisponibilidadEquiposHttp(urlSinServidor);
+
+        // Act + Assert
+        assertThrows(ServicioNoDisponible.class, () -> adaptadorSinServidor.estaDisponible(12));
+    }
 }
