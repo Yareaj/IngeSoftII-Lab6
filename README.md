@@ -1,3 +1,5 @@
+[![CI](https://github.com/Yareaj/Prestamos-GrupoLuna/actions/workflows/ci.yml/badge.svg)](https://github.com/Yareaj/Prestamos-GrupoLuna/actions/workflows/ci.yml)
+
 # Prestamos-GrupoLuna
 
 Laboratorios 6 y 7 — Testing y CI/CD · Ingeniería de Software II (2016702) · UNAL Bogotá · 2026-II
@@ -53,3 +55,9 @@ Compila, ejecuta todas las pruebas y genera el reporte de cobertura.
 | Limpiar | `mvn clean` |
 
 El reporte de JaCoCo muestra la cobertura de líneas y ramas por paquete (`domain` y `data`).
+
+## Integración continua
+
+Cada `push` a `main` y cada pull request ejecutan `mvn -B verify` en GitHub Actions
+(`.github/workflows/ci.yml`). Las versiones se publican creando una etiqueta `v*`
+(`.github/workflows/release.yml`).
