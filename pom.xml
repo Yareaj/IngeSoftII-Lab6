@@ -6,7 +6,7 @@
 
     <groupId>co.edu.unal.seii</groupId>
     <artifactId>prestamos-grupoluna</artifactId>
-    <version>1.0.0</version>
+    <version>0.7.0</version>
     <packaging>jar</packaging>
     <name>Prestamos-GrupoLuna</name>
     <description>Laboratorio 6 (Testing) - Dominio de prestamo de equipos</description>

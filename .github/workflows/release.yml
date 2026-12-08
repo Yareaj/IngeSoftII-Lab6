@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']                           # etiquetas que comiencen por v
+
+permissions:
+  contents: write                          # permiso mínimo para crear la release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn -B verify                 # siempre se prueba todo
+      - name: Publicar la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" target/*.jar --generate-notes
