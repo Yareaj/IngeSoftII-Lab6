@@ -1,6 +1,6 @@
 # Prestamos-GrupoLuna
 
-Laboratorio 6 — Testing · Ingeniería de Software II (2016702) · UNAL Bogotá · 2026-II
+Laboratorios 6 y 7 — Testing y CI/CD · Ingeniería de Software II (2016702) · UNAL Bogotá · 2026-II
 
 Dominio: préstamo de equipos del laboratorio (continuación del Laboratorio 4).
 
@@ -35,12 +35,20 @@ Prestamos-GrupoLuna/
 
 Requisitos: JDK 17 o superior y Maven en el `PATH` (`java -version`, `mvn -v`).
 
+**Comando único de pruebas** (el mismo que ejecuta el pipeline):
+
+```bash
+mvn -B verify
+```
+
+Compila, ejecuta todas las pruebas y genera el reporte de cobertura.
+
 | Acción | Comando |
 |--------|---------|
-| Ejecutar todas las pruebas | `mvn test` |
+| Todas las pruebas + cobertura (comando único) | `mvn -B verify` |
+| Solo las pruebas | `mvn test` |
 | Ejecutar una clase de pruebas | `mvn test -Dtest=PrestamoTest` |
 | Ejecutar un solo método | `mvn test -Dtest=PrestamoTest#renovar_porSegundaVez_lanzaError` |
-| Pruebas + reporte de cobertura | `mvn verify` |
 | Abrir el reporte HTML | `target/site/jacoco/index.html` |
 | Limpiar | `mvn clean` |
 

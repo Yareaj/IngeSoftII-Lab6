@@ -55,6 +55,8 @@
             <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- MockWebServer 4.x necesita JUnit 4 en el classpath (extiende ExternalResource);
+             las pruebas siguen corriendo solo con JUnit 5 -->
         <dependency>
             <groupId>com.squareup.okhttp3</groupId>
             <artifactId>mockwebserver</artifactId>
@@ -90,6 +92,13 @@
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
+                        <configuration>
+                            <!-- solo instrumenta las clases del proyecto (evita los errores
+                                 "Unsupported class file major version" con clases del JDK) -->
+                            <includes>
+                                <include>co.edu.unal.seii.prestamos.*</include>
+                            </includes>
+                        </configuration>
                     </execution>
                     <execution>
                         <!-- mvn verify  ->  target/site/jacoco/index.html -->
