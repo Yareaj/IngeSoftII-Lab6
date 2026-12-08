@@ -28,7 +28,7 @@
         <jacoco.version>0.8.12</jacoco.version>
 
         <!-- cobertura minima de 80% -->
-        <cobertura.minima>0.80</cobertura.minima>
+        <cobertura.minima>0.99</cobertura.minima>
 
         <argLine></argLine>
     </properties>
